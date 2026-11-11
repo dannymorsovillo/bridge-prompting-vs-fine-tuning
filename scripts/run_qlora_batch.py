@@ -20,16 +20,19 @@ def validate_notebook(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--seed', type=int, default=42,
+                        help='Training initialization and shuffle seed; fixed dataset splits are unchanged (default: 42). Use the original seed when resuming.')
     parser.add_argument('--resume', type=Path, help='Full checkpoint directory, e.g. checkpoints/bridge_qlora/RUN/checkpoint-100')
     parser.add_argument('--check', action='store_true', help='Validate notebook syntax only; no training/imports')
     parser.add_argument('--check-imports', action='store_true', help='Check training imports only; no model or GPU required')
     args = parser.parse_args()
+    os.environ['BRIDGE_TRAINING_SEED'] = str(args.seed)
     os.chdir(ROOT)
     sys.path.insert(0, str(ROOT))
     path = ROOT / 'bridge_qlora_deltaai.ipynb'
     notebook = validate_notebook(path)
     if args.check:
-        print('Notebook syntax validated. No GPU or training code executed.')
+        print(f'Notebook syntax validated. Training seed: {args.seed}. No GPU or training code executed.')
         return
     from scripts.bridge_environment import check_training_imports
     check_training_imports()
@@ -54,6 +57,7 @@ def main():
     with (locks / f'qlora-{run_id}.lock').open('w') as handle:
         fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
         print(f'Run ID: {run_id}', flush=True)
+        print(f'Training seed: {args.seed}', flush=True)
         scope = {'__name__': '__main__'}
         for i, cell in enumerate(notebook['cells']):
             if cell['cell_type'] != 'code':

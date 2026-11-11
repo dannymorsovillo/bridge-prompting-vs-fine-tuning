@@ -92,3 +92,29 @@ Transformer Engine within their Python process because the shared module has
 incompatible TE package versions. NF4/BF16 training uses bitsandbytes and SDPA;
 shared installed packages are not modified. Restart an existing notebook kernel
 before running the updated notebook.
+
+## Repeat the stable configuration with seeds 43 and 44
+
+Upload the notebook and launcher from your Mac:
+
+```bash
+rsync -av bridge_qlora_deltaai.ipynb deltaai-login:~/IT299/
+rsync -av scripts/run_qlora_batch.py deltaai-login:~/IT299/scripts/
+```
+
+Then submit two fresh jobs from `~/IT299` on DeltaAI:
+
+```bash
+mkdir -p logs
+sbatch --job-name=bridge-s43 jobs/train_qlora.sbatch --seed 43
+sbatch --job-name=bridge-s44 jobs/train_qlora.sbatch --seed 44
+```
+
+Each job has its own run ID, checkpoints, results, and Slurm logs. The seed
+controls adapter initialization and training shuffle, not dataset splitting.
+Keep learning rate 1e-4, microbatch 1, accumulation 16, rank 8, alpha 32,
+dropout 0.05, and three epochs fixed. Compare both runs with seed 42 job
+3525061 using each run's best validation checkpoint. Do not resume prior
+runs for these fresh experiments. To resume an interrupted seed-43 or seed-44
+run later, pass its original `--seed` alongside `--resume`; configuration
+validation rejects mismatched seeds.

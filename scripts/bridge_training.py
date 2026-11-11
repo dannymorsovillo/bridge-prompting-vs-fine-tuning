@@ -7,8 +7,6 @@ def make_training_example(text, label, *, prompt_encoder, candidate_ids, max_inp
     if len(prompt) > max_input_tokens:
         raise ValueError('Prompt exceeds the token budget; no truncation is applied.')
     answer = list(candidate_ids[label])
-    if not answer:
-        raise ValueError('Answer must contain tokens.')
     ids = prompt + answer
     return {'input_ids': ids, 'attention_mask': [1] * len(ids),
             'labels': [-100] * len(prompt) + answer}

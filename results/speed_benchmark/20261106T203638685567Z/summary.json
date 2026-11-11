@@ -1,0 +1,22 @@
+{
+  "job_id": "3539605",
+  "directory": "/work/nvme/bihk/dmorsovillo/IT299/benchmarks/speed_v1/20261106T203638685567Z",
+  "cases": [
+    {
+      "case": "baseline",
+      "status": "process_completed"
+    },
+    {
+      "case": "update_checks",
+      "status": "process_completed"
+    },
+    {
+      "case": "batch2",
+      "status": "process_completed"
+    },
+    {
+      "case": "batch4",
+      "status": "process_completed"
+    }
+  ]
+}

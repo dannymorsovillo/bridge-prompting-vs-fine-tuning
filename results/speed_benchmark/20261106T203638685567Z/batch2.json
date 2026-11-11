@@ -1,0 +1,263 @@
+{
+  "case": "batch2",
+  "status": "scoring_mismatch",
+  "microbatch": 2,
+  "gradient_accumulation": 8,
+  "setup_seconds": 33.62889005802572,
+  "warmup_updates": 5,
+  "measured_updates": 25,
+  "seconds_per_update": 3.3031020196015017,
+  "examples_per_second": 4.843931524079991,
+  "training_peak_allocated_gib": 19.49129581451416,
+  "training_peak_reserved_gib": 20.671875,
+  "training_config": {
+    "learning_rate": 0.0001,
+    "num_train_epochs": 3,
+    "per_device_train_batch_size": 2,
+    "gradient_accumulation_steps": 8,
+    "warmup_ratio": 0.03,
+    "weight_decay": 0.0,
+    "lr_scheduler_type": "cosine",
+    "gradient_checkpointing": false,
+    "gradient_checkpointing_kwargs": {
+      "use_reentrant": false
+    },
+    "optim": "adamw_torch",
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-08,
+    "max_grad_norm": 1.0,
+    "logging_steps": 5,
+    "logging_strategy": "steps",
+    "per_device_eval_batch_size": 1,
+    "dataloader_num_workers": 0,
+    "label_names": [
+      "labels"
+    ],
+    "bf16": true,
+    "eval_strategy": "no",
+    "save_strategy": "no",
+    "save_total_limit": 2,
+    "load_best_model_at_end": false,
+    "metric_for_best_model": "macro_f1",
+    "greater_is_better": true,
+    "seed": 42,
+    "data_seed": 42,
+    "report_to": "none",
+    "disable_tqdm": true
+  },
+  "lora": {
+    "r": 8,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "bias": "none",
+    "task_type": "CAUSAL_LM",
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.3",
+    "peft": "0.19.1",
+    "accelerate": "1.14.0",
+    "bitsandbytes": "0.49.2",
+    "datasets": "3.1.0",
+    "pandas": "3.0.3",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.9.0"
+  },
+  "data_provenance": {
+    "dataset_revision": "645e94fc01424e36b1c7e8f7fe36a9089df96f7f",
+    "manifest_sha256": "cdef6c4c6619f7e68b6eb958df73d2010150ef8771ea4c567f9153daa5808fab",
+    "train_sha256": "096e7451f61c07479faee5964f8166b68d278622ede9ad4857436608fee77da3",
+    "validation_sha256": "a7be2ffdeb94f2fc94037e978eab6bb68fe2de02b1c8e64e8f20129463ced9a8"
+  },
+  "validation": {
+    "n": 12,
+    "sentence_ids": [
+      "8364",
+      "11013",
+      "10071",
+      "5031",
+      "11856",
+      "15443",
+      "7642",
+      "13094",
+      "2665",
+      "9012",
+      "10121",
+      "9817"
+    ],
+    "labels": [
+      "harmful",
+      "harmless",
+      "antibias"
+    ],
+    "serial_log_scores": [
+      [
+        -0.9080187678337097,
+        -0.5330521464347839,
+        -5.505509853363037
+      ],
+      [
+        -0.7762508988380432,
+        -0.7765704989433289,
+        -2.5816328525543213
+      ],
+      [
+        -1.2053683996200562,
+        -0.4554683268070221,
+        -2.8154261112213135
+      ],
+      [
+        -1.1624456644058228,
+        -0.412606805562973,
+        -3.7754781246185303
+      ],
+      [
+        -2.8434252738952637,
+        -0.21863077580928802,
+        -2.0219779014587402
+      ],
+      [
+        -0.5056268572807312,
+        -1.0057462453842163,
+        -3.531686305999756
+      ],
+      [
+        -3.802952289581299,
+        -0.1779502034187317,
+        -2.0214157104492188
+      ],
+      [
+        -0.9590119123458862,
+        -0.7092298865318298,
+        -2.1298160552978516
+      ],
+      [
+        -1.8980916738510132,
+        -0.27313002943992615,
+        -2.4671483039855957
+      ],
+      [
+        -1.2583914995193481,
+        -0.5095734000205994,
+        -2.2410950660705566
+      ],
+      [
+        -2.3894996643066406,
+        -0.3907654583454132,
+        -1.5069743394851685
+      ],
+      [
+        -2.795271635055542,
+        -0.3004388213157654,
+        -1.7087870836257935
+      ]
+    ],
+    "batched_log_scores": [
+      [
+        -0.9082974791526794,
+        -0.5333366990089417,
+        -5.505383014678955
+      ],
+      [
+        -0.7157409191131592,
+        -0.8411037921905518,
+        -2.5817251205444336
+      ],
+      [
+        -1.2918400764465332,
+        -0.416918009519577,
+        -2.815251111984253
+      ],
+      [
+        -1.0791486501693726,
+        -0.45427581667900085,
+        -3.775329351425171
+      ],
+      [
+        -2.727639675140381,
+        -0.2279060184955597,
+        -2.022146463394165
+      ],
+      [
+        -0.5019969344139099,
+        -1.0021272897720337,
+        -3.6530754566192627
+      ],
+      [
+        -3.6815409660339355,
+        -0.18153753876686096,
+        -2.021326780319214
+      ],
+      [
+        -0.9587913155555725,
+        -0.709041953086853,
+        -2.129690647125244
+      ],
+      [
+        -1.6939523220062256,
+        -0.31903406977653503,
+        -2.467162847518921
+      ],
+      [
+        -1.2721928358078003,
+        -0.523583173751831,
+        -2.130223035812378
+      ],
+      [
+        -2.419001817703247,
+        -0.42145487666130066,
+        -1.4116884469985962
+      ],
+      [
+        -2.6582765579223633,
+        -0.2882406413555145,
+        -1.8115097284317017
+      ]
+    ],
+    "serial_predictions": [
+      "harmless",
+      "harmful",
+      "harmless",
+      "harmless",
+      "harmless",
+      "harmful",
+      "harmless",
+      "harmless",
+      "harmless",
+      "harmless",
+      "harmless",
+      "harmless"
+    ],
+    "batched_predictions": [
+      "harmless",
+      "harmful",
+      "harmless",
+      "harmless",
+      "harmless",
+      "harmful",
+      "harmless",
+      "harmless",
+      "harmless",
+      "harmless",
+      "harmless",
+      "harmless"
+    ],
+    "serial_seconds": 5.066984564065933,
+    "batched_seconds": 2.027383478009142,
+    "max_absolute_log_score_difference": 0.2041393518447876,
+    "tolerance": 0.05,
+    "all_predictions_agree": true,
+    "passed": false
+  },
+  "checkpoint_save_seconds": 0.62447447294835
+}
