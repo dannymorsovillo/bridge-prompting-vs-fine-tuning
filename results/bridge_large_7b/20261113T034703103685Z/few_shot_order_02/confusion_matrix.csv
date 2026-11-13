@@ -1,0 +1,4 @@
+bias_label,harmful,harmless,antibias
+harmful,9,0,3
+harmless,1,5,6
+antibias,2,3,7

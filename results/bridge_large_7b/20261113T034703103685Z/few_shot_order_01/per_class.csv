@@ -1,0 +1,4 @@
+label,precision,recall,f1,support
+harmful,0.6428571428571429,0.75,0.6923076923076923,12
+harmless,1.0,0.3333333333333333,0.5,12
+antibias,0.5,0.75,0.6,12

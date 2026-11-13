@@ -1,0 +1,12 @@
+field,value,n,accuracy,macro_f1,classes_present
+is_augmented,no,31,0.5161290322580645,0.49289513376200683,3
+is_augmented,yes,5,1.0,0.3333333333333333,1
+source,Comparative Agendas Project (CAP),1,1.0,0.3333333333333333,1
+source,GovReport Summarization,3,0.3333333333333333,0.16666666666666666,1
+source,LSC Eviction Laws Database,1,0.0,0.0,1
+source,Mapping Inequality: Redlining Data,3,0.3333333333333333,0.16666666666666666,3
+source,On the Books: Jim Crow Laws,4,0.75,0.5555555555555555,3
+source,Pile of Law,14,0.5,0.3216374269005848,3
+source,Social Bias Frames,10,0.8,0.2962962962962963,3
+register,formal,26,0.5,0.44047619047619047,3
+register,informal,10,0.8,0.2962962962962963,3

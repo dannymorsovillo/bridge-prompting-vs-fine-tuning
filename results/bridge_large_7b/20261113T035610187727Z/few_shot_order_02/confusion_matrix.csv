@@ -1,0 +1,4 @@
+bias_label,harmful,harmless,antibias
+harmful,547,74,147
+harmless,64,282,239
+antibias,56,120,328
