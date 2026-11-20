@@ -2,6 +2,14 @@
 
 Submit from a login node; Slurm starts Python on the allocated GPU. No Jupyter server or open laptop is required. The script requests one GPU, 8 CPUs, 64 GB RAM and an eight-hour maximum on `ghx4`. This is a time limit, not a runtime estimate; the allocation ends when the program exits.
 
+## Current configuration
+
+The notebook trains Qwen2.5-3B-Instruct with 4-bit NF4 QLoRA: rank 8, alpha 16, dropout 0.05, learning rate 1e-4, microbatch 4, gradient accumulation 4 (effective batch 16), three epochs, seed 42 by default. Validation runs at each epoch boundary and the best macro-F1 checkpoint is kept.
+
+PyTorch's cuDNN attention kernel is disabled (`torch.backends.cuda.enable_cudnn_sdp(False)`). Diagnostic job 3615449 showed it returns NaN gradients for padded batches; the memory-efficient, math and eager paths were finite on the same batch. Attention remains SDPA. Each run records `"sdpa_cudnn_enabled": false` in `run_config.json`. Keep it disabled unless a later PyTorch/cuDNN version is rechecked with `benchmarks/nonfinite_diag_v1`.
+
+Reference run: job 3615500 (`20261117T113635043549Z`) completed in about 1.8 hours including validation, with best validation macro-F1 0.8487 at epoch 3. The equivalent microbatch-1 run (job 3590186) took about 5 hours and reached 0.8490, with 96% prediction agreement. Peak reserved GPU memory is about 82 GiB at microbatch 4 (about 22 GiB at microbatch 1).
+
 ## Upload from your Mac
 
 ```bash
@@ -93,7 +101,7 @@ incompatible TE package versions. NF4/BF16 training uses bitsandbytes and SDPA;
 shared installed packages are not modified. Restart an existing notebook kernel
 before running the updated notebook.
 
-## Repeat the stable configuration with seeds 43 and 44
+## Repeat the current configuration with seeds 43 and 44
 
 Upload the notebook and launcher from your Mac:
 
@@ -106,15 +114,17 @@ Then submit two fresh jobs from `~/IT299` on DeltaAI:
 
 ```bash
 mkdir -p logs
-sbatch --job-name=bridge-s43 jobs/train_qlora.sbatch --seed 43
-sbatch --job-name=bridge-s44 jobs/train_qlora.sbatch --seed 44
+sbatch --job-name=bridge-a16-s43 jobs/train_qlora.sbatch --seed 43
+sbatch --job-name=bridge-a16-s44 jobs/train_qlora.sbatch --seed 44
 ```
 
 Each job has its own run ID, checkpoints, results, and Slurm logs. The seed
 controls adapter initialization and training shuffle, not dataset splitting.
-Keep learning rate 1e-4, microbatch 1, accumulation 16, rank 8, alpha 32,
-dropout 0.05, and three epochs fixed. Compare both runs with seed 42 job
-3525061 using each run's best validation checkpoint. Do not resume prior
-runs for these fresh experiments. To resume an interrupted seed-43 or seed-44
-run later, pass its original `--seed` alongside `--resume`; configuration
-validation rejects mismatched seeds.
+Keep the current configuration above fixed (learning rate 1e-4, microbatch 4,
+accumulation 4, rank 8, alpha 16, dropout 0.05, three epochs, cuDNN SDPA
+disabled). Compare both runs with seed 42 job 3615500 using each run's best
+validation checkpoint, and compare the three-seed alpha-16 results with the
+alpha-32 seed runs (jobs 3525061, 3528122, 3528123; microbatch 1). Do not
+resume prior runs for these fresh experiments. To resume an interrupted
+seed-43 or seed-44 run later, pass its original `--seed` alongside `--resume`;
+configuration validation rejects mismatched seeds.
