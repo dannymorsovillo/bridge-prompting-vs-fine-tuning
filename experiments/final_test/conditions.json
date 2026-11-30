@@ -1,0 +1,36 @@
+{
+  "frozen_on": "2026-11-29",
+  "prompt_version": "revised_antibias_v1",
+  "demonstrations": "experiments/large_7b/demonstrations.json",
+  "demonstration_source": "3B revised few-shot seed-45 run results/bridge_revised_definition_few_shot/20261022T225813702433Z",
+  "small_model": "Qwen/Qwen2.5-3B-Instruct",
+  "large_model": "Qwen/Qwen2.5-7B-Instruct",
+  "small_revision_lock": "results/bridge_baseline/model_revision.json",
+  "large_revision_lock": "results/bridge_large_7b/model_revision.json",
+  "qlora_selection": "alpha 32 chosen over alpha 16 on three-seed validation mean (0.8511 vs 0.8447 macro-F1); every seed's best validation checkpoint is evaluated and reported as mean and SD, not a single selected seed.",
+  "qlora_adapters": [
+    {
+      "name": "qlora_alpha32_seed42",
+      "run_id": "20261104T034346161259Z",
+      "slurm_job_id": "3525061",
+      "seed": 42,
+      "best_validation_macro_f1": 0.8587
+    },
+    {
+      "name": "qlora_alpha32_seed43",
+      "run_id": "20261106T101158535968Z",
+      "slurm_job_id": "3528122",
+      "seed": 43,
+      "best_validation_macro_f1": 0.8476
+    },
+    {
+      "name": "qlora_alpha32_seed44",
+      "run_id": "20261106T101401106135Z",
+      "slurm_job_id": "3528123",
+      "seed": 44,
+      "best_validation_macro_f1": 0.847
+    }
+  ],
+  "comparable_margin_macro_f1": 0.02,
+  "comparable_rule": "comparable only if the 95% group-resampled paired bootstrap interval of the macro-F1 difference lies entirely within [-0.02, +0.02]"
+}

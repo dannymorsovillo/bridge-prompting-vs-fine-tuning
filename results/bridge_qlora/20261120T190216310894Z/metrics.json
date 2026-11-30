@@ -1,0 +1,16 @@
+{
+  "n": 1857,
+  "accuracy": 0.8443726440495423,
+  "macro_f1": 0.8423506678727741,
+  "median_latency_seconds": 0.36709635198349133,
+  "p95_latency_seconds": 0.37678807781194334,
+  "serial_examples_per_second": 2.7249383493718176,
+  "peak_allocated_gib": 3.3193488121032715,
+  "peak_reserved_gib": 81.95703125,
+  "majority_label": "harmful",
+  "majority_baseline": {
+    "n": 1857,
+    "accuracy": 0.4135702746365105,
+    "macro_f1": 0.19504761904761905
+  }
+}

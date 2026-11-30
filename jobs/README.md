@@ -4,11 +4,13 @@ Submit from a login node; Slurm starts Python on the allocated GPU. No Jupyter s
 
 ## Current configuration
 
-The notebook trains Qwen2.5-3B-Instruct with 4-bit NF4 QLoRA: rank 8, alpha 16, dropout 0.05, learning rate 1e-4, microbatch 4, gradient accumulation 4 (effective batch 16), three epochs, seed 42 by default. Validation runs at each epoch boundary and the best macro-F1 checkpoint is kept.
+The notebook trains Qwen2.5-3B-Instruct with 4-bit NF4 QLoRA: rank 8, alpha 32, dropout 0.05, learning rate 1e-4, microbatch 4, gradient accumulation 4 (effective batch 16), three epochs, seed 42 by default. Validation runs at each epoch boundary and the best macro-F1 checkpoint is kept.
+
+Alpha 32 was selected over alpha 16 on the three-seed validation mean: 0.8511 ± 0.0066 (jobs 3525061, 3528122, 3528123; microbatch 1) vs 0.8447 ± 0.0035 (jobs 3615500, 3643365, 3643366; microbatch 4), with alpha 32 higher at every seed. Those three alpha-32 adapters are the ones scored on the test split; see `experiments/final_test/README.md`.
 
 PyTorch's cuDNN attention kernel is disabled (`torch.backends.cuda.enable_cudnn_sdp(False)`). Diagnostic job 3615449 showed it returns NaN gradients for padded batches; the memory-efficient, math and eager paths were finite on the same batch. Attention remains SDPA. Each run records `"sdpa_cudnn_enabled": false` in `run_config.json`. Keep it disabled unless a later PyTorch/cuDNN version is rechecked with `benchmarks/nonfinite_diag_v1`.
 
-Reference run: job 3615500 (`20261117T113635043549Z`) completed in about 1.8 hours including validation, with best validation macro-F1 0.8487 at epoch 3. The equivalent microbatch-1 run (job 3590186) took about 5 hours and reached 0.8490, with 96% prediction agreement. Peak reserved GPU memory is about 82 GiB at microbatch 4 (about 22 GiB at microbatch 1).
+Microbatch 4 matched microbatch 1 at alpha 16 and seed 42 (0.8487 vs 0.8490 macro-F1, 96% prediction agreement) and cut a run from about 5 hours to about 1.8 hours including validation. Peak reserved GPU memory is about 82 GiB at microbatch 4 (about 22 GiB at microbatch 1). Alpha 32 at microbatch 4 has not itself been run.
 
 ## Upload from your Mac
 
@@ -101,30 +103,17 @@ incompatible TE package versions. NF4/BF16 training uses bitsandbytes and SDPA;
 shared installed packages are not modified. Restart an existing notebook kernel
 before running the updated notebook.
 
-## Repeat the current configuration with seeds 43 and 44
+## Alpha-16 seed repeats (completed)
 
-Upload the notebook and launcher from your Mac:
-
-```bash
-rsync -av bridge_qlora_deltaai.ipynb deltaai-login:~/IT299/
-rsync -av scripts/run_qlora_batch.py deltaai-login:~/IT299/scripts/
-```
-
-Then submit two fresh jobs from `~/IT299` on DeltaAI:
+Alpha 16 at microbatch 4 was repeated with seeds 43 and 44 (jobs 3643365 and
+3643366, submitted as `bridge-a16-s43` and `bridge-a16-s44`) and compared with
+seed 42 job 3615500 and the alpha-32 seed runs. To repeat the selected
+configuration with another seed, upload the notebook and launcher and submit:
 
 ```bash
-mkdir -p logs
-sbatch --job-name=bridge-a16-s43 jobs/train_qlora.sbatch --seed 43
-sbatch --job-name=bridge-a16-s44 jobs/train_qlora.sbatch --seed 44
+sbatch --job-name=bridge-a32-s43 jobs/train_qlora.sbatch --seed 43
 ```
 
-Each job has its own run ID, checkpoints, results, and Slurm logs. The seed
-controls adapter initialization and training shuffle, not dataset splitting.
-Keep the current configuration above fixed (learning rate 1e-4, microbatch 4,
-accumulation 4, rank 8, alpha 16, dropout 0.05, three epochs, cuDNN SDPA
-disabled). Compare both runs with seed 42 job 3615500 using each run's best
-validation checkpoint, and compare the three-seed alpha-16 results with the
-alpha-32 seed runs (jobs 3525061, 3528122, 3528123; microbatch 1). Do not
-resume prior runs for these fresh experiments. To resume an interrupted
-seed-43 or seed-44 run later, pass its original `--seed` alongside `--resume`;
-configuration validation rejects mismatched seeds.
+Do not resume prior runs for fresh seed experiments. To resume an interrupted
+run, pass its original `--seed` alongside `--resume`; configuration validation
+rejects mismatched seeds.
