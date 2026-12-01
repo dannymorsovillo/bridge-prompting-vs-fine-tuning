@@ -1,0 +1,36 @@
+{
+  "margin": 0.02,
+  "resamples": 10000,
+  "seed": 42,
+  "interval": "95% percentile, group_id resampled",
+  "views": {
+    "all": {
+      "n": 1857,
+      "groups": 1822,
+      "labels_present": [
+        "antibias",
+        "harmful",
+        "harmless"
+      ],
+      "macro_f1_note": null
+    },
+    "natural_only": {
+      "n": 1716,
+      "groups": 1691,
+      "labels_present": [
+        "antibias",
+        "harmful",
+        "harmless"
+      ],
+      "macro_f1_note": null
+    },
+    "generated_only": {
+      "n": 141,
+      "groups": 136,
+      "labels_present": [
+        "antibias"
+      ],
+      "macro_f1_note": "absent classes score F1 0 (sklearn zero_division=0), so macro-F1 is capped; interpret accuracy instead"
+    }
+  }
+}

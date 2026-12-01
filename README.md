@@ -24,6 +24,24 @@ The main research questions are:
 
 Evaluation emphasizes macro-F1 and accuracy, alongside per-class performance and computational efficiency. Training and validation data support development, while the test set is reserved for final evaluation.
 
+## Results
+
+Final held-out test evaluation (1,857 excerpts, scored once on 2026-11-30):
+
+| Condition | Test macro-F1 |
+|---|---:|
+| Qwen2.5-3B zero-shot | 0.586 |
+| Qwen2.5-3B few-shot | 0.602 |
+| **Qwen2.5-3B QLoRA (3-seed mean)** | **0.851** |
+| Qwen2.5-7B zero-shot | 0.649 |
+| Qwen2.5-7B few-shot | 0.610 |
+
+QLoRA fine-tuning improves the 3B model by about 0.25 macro-F1 over prompting
+and outperforms the prompted 7B model by at least 0.20; every pre-registered
+comparison favors QLoRA with 95% intervals well clear of zero. Details,
+uncertainty, subgroup results and limitations are in
+[reports/final_test_findings.md](reports/final_test_findings.md).
+
 ## Project Scope
 
 The repository contains notebooks and supporting code for dataset inspection, cleaning, model evaluation, and experiment analysis. GPU experiments run on NCSA DeltaAI.

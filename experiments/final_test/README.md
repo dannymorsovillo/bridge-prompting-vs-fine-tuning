@@ -23,6 +23,31 @@ reported as mean ± SD across seeds, not as a single chosen seed. The script
 refuses an adapter whose `run_config.json` is not complete, alpha 32, rank 8,
 the expected job/seed, the revised prompt and the pinned model revision.
 
+## Results (completed 2026-11-30)
+
+Scored once by jobs 3698742 (3B, `small_20261130T040410432798Z`) and 3698744
+(7B, `large_20261130T040409959080Z`). All 17 condition runs are complete on
+1,857 test rows; no reruns. Full write-up: `reports/final_test_findings.md`.
+
+| Condition | Test macro-F1 | 95% CI |
+|---|---:|---|
+| 3B zero-shot | 0.586 | 0.564–0.609 |
+| 3B few-shot (6-order mean) | 0.602 | 0.581–0.622 |
+| 3B QLoRA α32 (3-seed mean) | 0.851 | 0.835–0.866 |
+| 7B zero-shot | 0.649 | 0.626–0.671 |
+| 7B few-shot (6-order mean) | 0.610 | 0.590–0.630 |
+
+All four primary comparisons are **better** for 3B QLoRA (differences +0.20 to
++0.26, all intervals far outside the 0.02 margin). Rerun the analysis locally:
+
+```bash
+.venv/bin/python -I experiments/final_test/analyze_test.py
+```
+
+Outputs go to `results/bridge_test_final/analysis/`. The generated-only view
+contains only antibias rows, so its macro-F1 is capped at 1/3; use accuracy
+there.
+
 ## Before submitting
 
 The research design asks for these to be fixed before the test set is scored.
