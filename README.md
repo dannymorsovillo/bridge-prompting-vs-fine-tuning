@@ -27,6 +27,63 @@ The main research questions are:
 
 Evaluation emphasizes macro-F1 and accuracy, alongside per-class performance and computational efficiency. Training and validation data support development, while the test set is reserved for final evaluation.
 
+## Architecture
+
+```mermaid
+flowchart LR
+subgraph S1["1. Data preparation (local machine)"]
+RAW[("BRIDGE dataset, pinned revision")]
+PREP["prepare_bridge.py: clean, remove duplicates, group near-copies"]
+TR[("Train: 14,846")]
+VA[("Validation: 1,857")]
+TE[("Test: 1,857, used once")]
+end
+subgraph S2["2. Training and selection (DeltaAI GPU)"]
+SELECT["Choose prompt, alpha and batch setting on validation"]
+TRAIN["QLoRA training: Qwen2.5-3B, 4-bit, rank 8, alpha 32"]
+ADAPT[("3 adapters: seeds 42, 43, 44")]
+end
+subgraph S3["3. Final test (DeltaAI GPU)"]
+HUB["evaluate_test.py: score every approach on the test set"]
+Z3["3B zero-shot"]
+F3["3B few-shot, 3 training examples"]
+Q3["3B QLoRA, 3 seeds"]
+Z7["7B zero-shot"]
+F7["7B few-shot, 3 training examples"]
+PRED[("Test predictions and metrics")]
+end
+subgraph S4["4. Analysis (local machine)"]
+ANALYZE["analyze_test.py: compare approaches with 95% ranges"]
+REPORT[/"Findings report"/]
+end
+RAW --> PREP
+PREP --> TR
+PREP --> VA
+PREP --> TE
+TR --> TRAIN
+VA --> SELECT
+SELECT --> TRAIN
+TRAIN --> ADAPT
+ADAPT --> HUB
+TE --> HUB
+HUB --> Z3
+HUB --> F3
+HUB --> Q3
+HUB --> Z7
+HUB --> F7
+Z3 --> PRED
+F3 --> PRED
+Q3 --> PRED
+Z7 --> PRED
+F7 --> PRED
+PRED --> ANALYZE
+ANALYZE --> REPORT
+style S1 fill:none,stroke:none
+style S2 fill:none,stroke:none
+style S3 fill:none,stroke:none
+style S4 fill:none,stroke:none
+```
+
 ## Results
 
 Final held-out test evaluation (1,857 excerpts, scored once on 2026-11-30):
