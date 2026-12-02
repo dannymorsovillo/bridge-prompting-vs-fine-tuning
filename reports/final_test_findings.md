@@ -22,8 +22,12 @@ didn't accidentally tune it to the validation set.
 1. **Does fine-tuning help the small model?** Yes, by a lot. It is 0.265 better
    than zero-shot and 0.249 better than few-shot.
 2. **Is the fine-tuned small model comparable to the prompted large model?** It
-   is better, not just comparable. It beats both 7B approaches by more than
-   ten times our 0.02 "comparable" margin.
+   is better, not just comparable. It beats both 7B approaches by about ten
+   times our 0.02 "comparable" margin:
+   - **vs 7B zero-shot:** +0.202 (95% range +0.178 to +0.226), about 9 to 11
+     times the margin.
+   - **vs 7B few-shot:** +0.241 (95% range +0.219 to +0.262), about 11 to 13
+     times the margin.
 3. **What does it cost?** Fine-tuning takes about 5 GPU hours per training run.
    The small model then uses about half the GPU memory of the large one, but in
    our setup it was about twice as slow per example (see Speed and memory).
@@ -48,7 +52,15 @@ didn't accidentally tune it to the validation set.
   10,000 times and recalculated each difference, which gives a 95% range of
   likely values. Near-copies were resampled together so they weren't counted
   as independent examples.
-- **Decision rule (decided before testing):**
+- **Decision rule (decided before testing):** We set the margin at 0.02 before
+  testing, about three times how much the fine-tuned model's score varied
+  between training runs on validation (standard deviation 0.0066; scores
+  0.847 to 0.859). This bases the margin on statistical noise: a gap smaller
+  than 0.02 is about what you'd get just by retraining the same model with a
+  different random seed, so it isn't a real difference. It is not based on how
+  big a gap would matter to someone using the classifier. The main conclusion
+  doesn't depend on this choice, because QLoRA's lead (0.20 or more) is far
+  larger than any reasonable margin.
   - **Comparable:** the whole 95% range of the difference is within ±0.02.
   - **Better or worse:** the range doesn't include zero.
   - **Inconclusive:** anything else.
