@@ -6,8 +6,7 @@ The default pilot scores 36 fixed validation examples (12 per class) under
 zero-shot and all six three-shot demonstration orders. Pilot accuracy is not a
 full validation result.
 
-The demonstration IDs and orders match the 3B revised few-shot seed-45 run
-`20261022T225813702433Z`. Each demonstration comes from training. The full run
+The demonstration IDs and orders match the 3B revised few-shot seed-45 run. Each demonstration comes from training. The full run
 evaluates all 1,857 validation examples; neither mode reads the test split.
 Dataset checksums are verified against the existing manifest.
 

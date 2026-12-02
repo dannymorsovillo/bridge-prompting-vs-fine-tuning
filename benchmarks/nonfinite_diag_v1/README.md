@@ -1,15 +1,15 @@
 # Microbatch-4 nonfinite-gradient diagnostic
 
-Job 3577016 (stability_v1) stopped with `Nonfinite gradients before optimizer step 41`.
+The stability_v1 microbatch-4 run stopped with `Nonfinite gradients before optimizer step 41`.
 The loss was finite on every microbatch, so the NaN/Inf values appeared during backprop.
-Every microbatch-1 run has been stable; microbatch-4 runs 3472961 and 3577016 failed early.
+Every microbatch-1 run has been stable; both microbatch-4 runs failed early.
 This job finds out why. It does not train a usable model.
 
 ## What it does
 1. Runs stability_v1 setup cells 1, 3, 5, 7 and 9 verbatim, using the frozen
    `stability_v1/scripts` helpers. That gives the same seed-42 adapter initialization,
    data order, learning rate 1e-4, microbatch 4 × accumulation 4 and three-epoch scheduler
-   horizon as job 3577016. Evaluation and checkpoint saving are turned off; they don't
+   horizon as the failed stability_v1 run. Evaluation and checkpoint saving are turned off; they don't
    affect training before epoch end.
 2. Trains while checking gradients after **every** microbatch. It records each
    microbatch's inputs and CPU/CUDA RNG state. It never applies an update with bad gradients.

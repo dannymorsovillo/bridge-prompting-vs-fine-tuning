@@ -20,7 +20,7 @@ class RoutingTest(unittest.TestCase):
                   model=SimpleNamespace(device='cuda'), time=time,
                   stage1_labels=first_labels, stage2_labels=second_labels,
                   stage1_predict=lambda text: response(first_label, first_labels), stage2_predict=second)
-        notebook = json.loads((Path(__file__).resolve().parents[1] / 'bridge_two_stage_deltaai.ipynb').read_text())
+        notebook = json.loads((Path(__file__).resolve().parents[1] / 'src' / 'bridge_two_stage_deltaai.ipynb').read_text())
         for cell in notebook['cells']:
             if cell['cell_type'] != 'code':
                 continue

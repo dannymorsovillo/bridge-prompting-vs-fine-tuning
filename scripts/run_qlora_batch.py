@@ -29,7 +29,7 @@ def main():
     os.environ['BRIDGE_TRAINING_SEED'] = str(args.seed)
     os.chdir(ROOT)
     sys.path.insert(0, str(ROOT))
-    path = ROOT / 'bridge_qlora_deltaai.ipynb'
+    path = ROOT / 'src' / 'bridge_qlora_deltaai.ipynb'
     notebook = validate_notebook(path)
     if args.check:
         print(f'Notebook syntax validated. Training seed: {args.seed}. No GPU or training code executed.')

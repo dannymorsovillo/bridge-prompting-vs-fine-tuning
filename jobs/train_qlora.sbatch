@@ -14,7 +14,7 @@
 # Submit from ~/IT299; create logs/ before sbatch.
 set -eo pipefail
 cd "${SLURM_SUBMIT_DIR:?Submit with sbatch from the IT299 directory}"
-test -f bridge_qlora_deltaai.ipynb
+test -f src/bridge_qlora_deltaai.ipynb
 # Keep model caches and training outputs on work storage.
 # Confirm this project directory exists before submitting.
 test -d /work/nvme/bihk || { echo "Missing /work/nvme/bihk; verify project storage." >&2; exit 1; }

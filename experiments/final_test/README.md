@@ -17,16 +17,14 @@ cuDNN SDPA disabled, batch size 1 and no truncation.
 
 **QLoRA selection.** Alpha 32 was chosen over alpha 16 on the three-seed
 validation mean (0.8511 vs 0.8447 macro-F1; alpha 32 higher at every seed). The
-alpha-32 adapters are the existing microbatch-1 runs (jobs 3525061, 3528122,
-3528123). Each seed's best validation adapter is evaluated and the result is
+alpha-32 adapters are the existing microbatch-1 runs for seeds 42, 43 and 44. Each seed's best validation adapter is evaluated and the result is
 reported as mean ± SD across seeds, not as a single chosen seed. The script
 refuses an adapter whose `run_config.json` is not complete, alpha 32, rank 8,
-the expected job/seed, the revised prompt and the pinned model revision.
+the expected run and seed, the revised prompt and the pinned model revision.
 
 ## Results (completed 2026-11-30)
 
-Scored once by jobs 3698742 (3B, `small_20261130T040410432798Z`) and 3698744
-(7B, `large_20261130T040409959080Z`). All 17 condition runs are complete on
+Scored once with one 3B job and one 7B job. All 17 condition runs are complete on
 1,857 test rows; no reruns. Full write-up: `reports/final_test_findings.md`.
 
 | Condition | Test macro-F1 | 95% CI |
@@ -88,7 +86,7 @@ module load python/miniforge3_pytorch/2.11.0
 conda activate base
 python experiments/final_test/evaluate_test.py --model small --check
 python experiments/final_test/evaluate_test.py --model large --check
-ls /work/nvme/bihk/dmorsovillo/IT299/checkpoints/bridge_qlora/{20261104T034346161259Z,20261106T101158535968Z,20261106T101401106135Z}/best_adapter
+ls /work/nvme/bihk/dmorsovillo/IT299/checkpoints/bridge_qlora/*/best_adapter
 ```
 
 ## Optional pre-flight: reproduce validation

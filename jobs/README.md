@@ -6,9 +6,9 @@ Submit from a login node; Slurm starts Python on the allocated GPU. No Jupyter s
 
 The notebook trains Qwen2.5-3B-Instruct with 4-bit NF4 QLoRA: rank 8, alpha 32, dropout 0.05, learning rate 1e-4, microbatch 4, gradient accumulation 4 (effective batch 16), three epochs, seed 42 by default. Validation runs at each epoch boundary and the best macro-F1 checkpoint is kept.
 
-Alpha 32 was selected over alpha 16 on the three-seed validation mean: 0.8511 ± 0.0066 (jobs 3525061, 3528122, 3528123; microbatch 1) vs 0.8447 ± 0.0035 (jobs 3615500, 3643365, 3643366; microbatch 4), with alpha 32 higher at every seed. Those three alpha-32 adapters are the ones scored on the test split; see `experiments/final_test/README.md`.
+Alpha 32 was selected over alpha 16 on the three-seed validation mean: 0.8511 ± 0.0066 (seeds 42–44, microbatch 1) vs 0.8447 ± 0.0035 (seeds 42–44, microbatch 4), with alpha 32 higher at every seed. Those three alpha-32 adapters are the ones scored on the test split; see `experiments/final_test/README.md`.
 
-PyTorch's cuDNN attention kernel is disabled (`torch.backends.cuda.enable_cudnn_sdp(False)`). Diagnostic job 3615449 showed it returns NaN gradients for padded batches; the memory-efficient, math and eager paths were finite on the same batch. Attention remains SDPA. Each run records `"sdpa_cudnn_enabled": false` in `run_config.json`. Keep it disabled unless a later PyTorch/cuDNN version is rechecked with `benchmarks/nonfinite_diag_v1`.
+PyTorch's cuDNN attention kernel is disabled (`torch.backends.cuda.enable_cudnn_sdp(False)`). A diagnostic run (`benchmarks/nonfinite_diag_v1`) showed it returns NaN gradients for padded batches; the memory-efficient, math and eager paths were finite on the same batch. Attention remains SDPA. Each run records `"sdpa_cudnn_enabled": false` in `run_config.json`. Keep it disabled unless a later PyTorch/cuDNN version is rechecked with `benchmarks/nonfinite_diag_v1`.
 
 Microbatch 4 matched microbatch 1 at alpha 16 and seed 42 (0.8487 vs 0.8490 macro-F1, 96% prediction agreement) and cut a run from about 5 hours to about 1.8 hours including validation. Peak reserved GPU memory is about 82 GiB at microbatch 4 (about 22 GiB at microbatch 1). Alpha 32 at microbatch 4 has not itself been run.
 
@@ -16,7 +16,7 @@ Microbatch 4 matched microbatch 1 at alpha 16 and seed 42 (0.8487 vs 0.8490 macr
 
 ```bash
 cd /Users/danny/Desktop/IT299
-rsync -av bridge_qlora_deltaai.ipynb deltaai-login:~/IT299/
+rsync -av src/bridge_qlora_deltaai.ipynb deltaai-login:~/IT299/src/
 rsync -av scripts/ deltaai-login:~/IT299/scripts/
 rsync -av jobs/ deltaai-login:~/IT299/jobs/
 ```
@@ -105,9 +105,8 @@ before running the updated notebook.
 
 ## Alpha-16 seed repeats (completed)
 
-Alpha 16 at microbatch 4 was repeated with seeds 43 and 44 (jobs 3643365 and
-3643366, submitted as `bridge-a16-s43` and `bridge-a16-s44`) and compared with
-seed 42 job 3615500 and the alpha-32 seed runs. To repeat the selected
+Alpha 16 at microbatch 4 was repeated with seeds 43 and 44 and compared with
+its seed-42 run and the alpha-32 seed runs. To repeat the selected
 configuration with another seed, upload the notebook and launcher and submit:
 
 ```bash

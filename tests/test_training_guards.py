@@ -18,7 +18,7 @@ class BaseTrainer:
 
 class TrainingGuardTests(unittest.TestCase):
     def setUp(self):
-        path = Path(__file__).resolve().parents[1] / 'bridge_qlora_deltaai.ipynb'
+        path = Path(__file__).resolve().parents[1] / 'src' / 'bridge_qlora_deltaai.ipynb'
         cells = json.loads(path.read_text())['cells']
         source = next(''.join(c['source']) for c in cells
                       if 'class BridgeTrainer(Trainer):' in ''.join(c['source']))
