@@ -19,16 +19,32 @@ didn't accidentally tune it to the validation set.
 
 **Answers to the research questions:**
 
-1. **Does fine-tuning help the small model?** Yes, by a lot. It is 0.265 better
-   than zero-shot and 0.249 better than few-shot.
-2. **Is the fine-tuned small model comparable to the prompted large model?** It
-   is better, not just comparable. It beats both 7B approaches by about ten
+The task is classifying a text's **stance** toward social bias (harmful,
+harmless or antibias), not its sentiment. The label depends on the position
+the text takes, not its tone: a calmly worded discriminatory law is harmful,
+and an angry post condemning discrimination is antibias.
+
+1. **For classifying stance toward social bias, does fine-tuning help the
+   small model over prompting alone?** Yes, by a lot. It is 0.265 better than
+   zero-shot and 0.249 better than few-shot.
+2. **Can a fine-tuned 3B model match or beat a prompted 7B model on a task
+   where the label depends on stance rather than tone?** It is better, not
+   just comparable. It beats both 7B approaches by about ten
    times our 0.02 "comparable" margin:
    - **vs 7B zero-shot:** +0.202 (95% range +0.178 to +0.226), about 9 to 11
      times the margin.
    - **vs 7B few-shot:** +0.241 (95% range +0.219 to +0.262), about 11 to 13
      times the margin.
-3. **What does it cost?** Fine-tuning takes about 5 GPU hours per training run.
+3. **Does the benefit differ by kind of text and by label?** Yes. The gain is
+   largest on legal and government text, where the wording is neutral but the
+   stance isn't (Jim Crow laws: 0.88 vs 0.60 accuracy against 7B zero-shot;
+   redlining records: 0.95 vs 0.64). On social media posts (Social Bias
+   Frames), where harmful content is usually obvious, the 7B model does just as
+   well (0.88 vs 0.88). By label, the biggest difference is antibias: the 7B
+   model called 197 of 504 antibias excerpts harmless, and the fine-tuned model
+   reached 0.86 antibias F1 vs 0.55. This question is descriptive, because some
+   sources lean heavily toward one label (see Results by source).
+4. **What does it cost?** Fine-tuning takes about 5 GPU hours per training run.
    The small model then uses about half the GPU memory of the large one, but in
    our setup it was about twice as slow per example (see Speed and memory).
 
