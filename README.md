@@ -2,6 +2,8 @@
 
 Project investigating whether a smaller language model, fine-tuned using parameter-efficient methods, can achieve classification performance comparable to a larger model using prompting alone.
 
+> **Content warning:** The BRIDGE dataset contains potentially harmful and derogatory language, including slurs, stereotypes, and discriminatory text about social groups, some of it quoted from historical laws and social media posts. This text appears in the files under `data/`, in the prediction files under `results/`, and in some reports. It is included only for research on detecting bias and does not reflect the views of the author.
+
 ## Dataset
 
 The project uses [BRIDGE](https://huggingface.co/datasets/bridge-benchmark-2026/BRIDGE), a dataset of English excerpts from legal, government, policy, and social-media sources. Each excerpt is assigned one of three labels:
@@ -132,4 +134,28 @@ Full details are in `jobs/README.md`, `experiments/final_test/README.md` and `RE
 
 The repository contains notebooks (in `src/`) and supporting code for dataset inspection, cleaning, model evaluation, and experiment analysis. GPU experiments run on NCSA DeltaAI.
 
-Results measure agreement with BRIDGE's labels. They do not establish a general measure of fairness, and differences in source material and annotation practices are considered when interpreting model performance. Dataset source attribution and applicable licenses are preserved.
+Results measure agreement with BRIDGE's labels. They do not establish a general measure of fairness, and differences in source material and annotation practices are considered when interpreting model performance. Licensing and credit for the data and models are listed under [Data and model attribution](#data-and-model-attribution).
+
+## Data and model attribution
+
+**Dataset.** This project uses BRIDGE (Bias Register-Integrated Dataset for Generalized Evaluation), pinned to revision [`645e94f`](https://huggingface.co/datasets/bridge-benchmark-2026/BRIDGE/tree/645e94fc01424e36b1c7e8f7fe36a9089df96f7f). The BRIDGE paper is under anonymous review, so its authors have withheld the citation; it will be added here once it is published. Please cite BRIDGE, not this repository, as the source of the data.
+
+BRIDGE combines text from seven public sources. Each source's text stays under its original license:
+
+| Source | License |
+|---|---|
+| Pile of Law | CC BY-SA 4.0 |
+| Social Bias Frames | CC BY 4.0 |
+| On the Books: Jim Crow Laws | CC BY-NC-SA 4.0 |
+| Mapping Inequality: Redlining Data | CC BY-NC-SA 4.0 |
+| GovReport Summarization | CC0 |
+| Comparative Agendas Project (CAP) | CC BY-NC-SA 4.0 |
+| LSC Eviction Laws Database | CC0 |
+
+BRIDGE's own labels and annotations are licensed CC BY-NC-SA 4.0. Of its 19,420 examples, 1,405 (7.2%) are generated antibias examples rather than real source text, marked `is_augmented = yes`.
+
+**Data in this repository.** The files under `data/` and the prediction files under `results/` contain BRIDGE text and labels. They are shared under the same terms: non-commercial use only, with attribution, and any adapted version must use the same license. Text from each source also remains under that source's license above.
+
+**Models.** [Qwen2.5-3B-Instruct](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct) is released under the Qwen Research License, which allows non-commercial use only. This also applies to the QLoRA adapters trained from it. [Qwen2.5-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct) is released under Apache 2.0. Both models are developed by the Qwen team at Alibaba Cloud.
+
+**Code.** The code in this repository is released under the [MIT License](LICENSE). The license does not cover the data, predictions or model weights; their licenses are listed above.
